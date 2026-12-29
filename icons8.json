@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "parakeet-line",
+    "sizes": [16, 18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "beach": { "id": "oIiqrlz6eod6", "commonName": "beach" },
+      "fish": { "id": "HmBa2PrSVjKe", "commonName": "fish" },
+      "boat": { "id": "HcsdiJBEDo6o", "commonName": "sail-boat" },
+      "bed": { "id": "onH7HxYIrTjo", "commonName": "bed" },
+      "clock": { "id": "MZtp4qE2WJym", "commonName": "clock" },
+      "chat": { "id": "K7Dq3ylXcWr0", "commonName": "speech-bubble" },
+      "mail": { "id": "SaUMpeyy7rHl", "commonName": "new-post" }
+    }
+  },
+  "tokens": {
+    "iconColor": "--ink",
+    "accent": "--accent"
+  }
+}

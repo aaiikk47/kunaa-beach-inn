@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { FolioMenuPlanner } from './components/FolioMenuPlanner';
+import { Icons8Icon } from './components/Icons8Icon';
 import {
   GALLERY_MOMENTS,
   GUEST_LETTERS,
@@ -12,11 +13,23 @@ import {
   type KunaaRoom,
 } from './data/kunaa';
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function App() {
   const [selectedRoomId, setSelectedRoomId] = useState<KunaaRoom['id']>('double');
   const [activeLetterIdx, setActiveLetterIdx] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handlePickRoom = (id: KunaaRoom['id']) => {
     setSelectedRoomId(id);
@@ -28,6 +41,11 @@ export function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       <main id="top">
         {/* HERO — Card over a dim room (Page is the Printed Welcome Card) */}
         <section
@@ -92,6 +110,7 @@ export function App() {
                 href="#rates"
                 className="btn-teal inline-flex h-13 items-center justify-center gap-2 bg-[var(--accent)] px-7 text-[length:var(--step-body)] font-semibold text-white"
               >
+                <Icons8Icon name="beach" color="ffffff" size={18} />
                 Plan your Fulidhoo stay
                 <ArrowDownRight className="h-4 w-4" />
               </a>
@@ -116,9 +135,9 @@ export function App() {
             <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
               <motion.h2
                 id="rooms-heading"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0.92, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.5, ease: EASE }}
                 className="text-[length:var(--step-head)] font-semibold tracking-[-0.026em] text-[var(--ink)] lg:col-span-6"
               >
@@ -133,14 +152,14 @@ export function App() {
               {KUNAA_ROOMS.map((room, index) => (
                 <motion.article
                   key={room.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0.92, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.55, ease: EASE }}
                   className="grid grid-cols-1 overflow-hidden bg-[var(--card)] lg:grid-cols-12"
                 >
                   <div
-                    className={`aspect-[4/3] overflow-hidden bg-[var(--surface)] lg:col-span-7 lg:aspect-auto lg:min-h-[460px] ${
+                    className={`aspect-[4/3] overflow-hidden bg-[var(--surface)] lg:col-span-7 lg:aspect-auto lg:h-[460px] ${
                       index % 2 === 1 ? 'lg:order-2' : ''
                     }`}
                   >
@@ -213,9 +232,9 @@ export function App() {
               {ISLAND_SLIPS.map((slip, idx) => (
                 <motion.article
                   key={slip.title}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0.92, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
                   className="flex flex-col justify-between bg-[var(--card)]"
                 >
@@ -416,7 +435,10 @@ export function App() {
 
               <dl className="mt-6 space-y-2.5 text-[length:var(--step-small)] tabular-nums">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-[var(--muted)]">Check-in / Front desk</dt>
+                  <dt className="inline-flex items-center gap-1.5 text-[var(--muted)]">
+                    <Icons8Icon name="clock" color="0f5d66" size={15} />
+                    Check-in / Front desk
+                  </dt>
                   <dd className="font-semibold">14:00 to 22:00 / 24h</dd>
                 </div>
                 <div className="flex justify-between gap-4">
@@ -444,8 +466,9 @@ export function App() {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-teal mt-7 flex h-13 w-full items-center justify-center bg-[var(--accent)] text-[length:var(--step-body)] font-semibold text-white"
+                className="btn-teal mt-7 flex h-13 w-full items-center justify-center gap-2 bg-[var(--accent)] text-[length:var(--step-body)] font-semibold text-white"
               >
+                <Icons8Icon name="chat" color="ffffff" size={18} />
                 WhatsApp Kunaa Desk
               </a>
             </div>
@@ -461,7 +484,10 @@ export function App() {
               Kunaa Beach Inn
             </p>
             <p className="mt-2 text-[length:var(--step-small)] text-[var(--deep-muted)]">
-              {KUNAA_INFO.registration} · Banafsaa Magu, Fulidhoo, Vaavu Atoll, Maldives
+              {KUNAA_INFO.registration} · Banafsaa Magu, Fulidhoo, Vaavu Atoll, Maldives ·{' '}
+              <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+                Icons by Icons8
+              </a>
             </p>
           </div>
 
@@ -470,19 +496,22 @@ export function App() {
               href={`https://wa.me/${KUNAA_INFO.whatsappDigits}`}
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--deep-muted)] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-[var(--deep-muted)] hover:text-white"
             >
+              <Icons8Icon name="chat" color="cde2e4" size={15} />
               WhatsApp {KUNAA_INFO.phonePrimary}
             </a>
-            <a href={`mailto:${KUNAA_INFO.email}`} className="text-[var(--deep-muted)] hover:text-white">
+            <a href={`mailto:${KUNAA_INFO.email}`} className="inline-flex items-center gap-1.5 text-[var(--deep-muted)] hover:text-white">
+              <Icons8Icon name="mail" color="cde2e4" size={15} />
               {KUNAA_INFO.email}
             </a>
             <a
               href={KUNAA_INFO.instagram}
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--deep-muted)] hover:text-white"
+              className="inline-flex items-center gap-1.5 text-[var(--deep-muted)] hover:text-white"
             >
+              <Icons8Icon name="beach" color="cde2e4" size={15} />
               Instagram {KUNAA_INFO.instagramHandle}
             </a>
           </div>

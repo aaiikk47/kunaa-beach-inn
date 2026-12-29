@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import CountUp from './CountUp/CountUp';
+import { Icons8Icon } from './Icons8Icon';
 import { KUNAA_INFO, KUNAA_ROOMS, VAAVU_EXCURSIONS, type KunaaRoom } from '../data/kunaa';
 
 type TransferKey = 'speedboat' | 'ferry';
@@ -75,7 +76,8 @@ export function FolioMenuPlanner({ selectedRoomId, onSelectRoom }: FolioMenuPlan
         {/* Left Printed Menu List */}
         <div className="p-6 sm:p-10">
           {/* Room rows styled like a printed tariff menu */}
-          <p className="text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+          <p className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+            <Icons8Icon name="bed" color="0f5d66" size={16} />
             Room tariff (select one)
           </p>
           <div className="mt-3 space-y-2.5">
@@ -164,7 +166,8 @@ export function FolioMenuPlanner({ selectedRoomId, onSelectRoom }: FolioMenuPlan
             </div>
 
             <div className="bg-[var(--bg)] p-4">
-              <span className="block text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+              <span className="inline-flex items-center gap-1.5 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+                <Icons8Icon name="boat" color="0f5d66" size={15} />
                 MLE transfer
               </span>
               <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -198,7 +201,8 @@ export function FolioMenuPlanner({ selectedRoomId, onSelectRoom }: FolioMenuPlan
 
           {/* Vaavu Excursions Menu */}
           <div className="mt-7">
-            <p className="text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+            <p className="inline-flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-[var(--muted)]">
+              <Icons8Icon name="fish" color="0f5d66" size={16} />
               Fulidhoo & Vaavu experiences
             </p>
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -266,14 +270,16 @@ export function FolioMenuPlanner({ selectedRoomId, onSelectRoom }: FolioMenuPlan
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="btn-teal flex h-14 w-full items-center justify-center bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-semibold text-white"
+              className="btn-teal flex h-14 w-full items-center justify-center gap-2 bg-[var(--accent)] px-5 text-[length:var(--step-body)] font-semibold text-white"
             >
+              <Icons8Icon name="chat" color="ffffff" size={18} />
               Reserve with Bayezid on WhatsApp
             </a>
             <a
               href={mailtoHref}
-              className="flex h-12 w-full items-center justify-center bg-[var(--ink)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#1e3d42]"
+              className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--ink)] px-5 text-[length:var(--step-small)] font-semibold text-white hover:bg-[#1e3d42]"
             >
+              <Icons8Icon name="mail" color="ffffff" size={16} />
               Email {KUNAA_INFO.email}
             </a>
           </div>
